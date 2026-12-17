@@ -1,6 +1,8 @@
 # v42-nowledge
 
-一个把散落在各处的本地 Coding Agent 旧对话（Claude Code、Codex、Cursor、OpenCode、Antigravity、OMP、Grok Build 等），通过 **Nowledge Mem** 本地只读汇聚并整理进 **Vibe42** 工作区的 Agent Skill。
+一个把散落在各处的本地 Coding Agent 旧对话（Claude Code、Codex、Cursor、OpenCode、Antigravity、OMP、Grok Build 等），通过 **Nowledge Mem** 本地只读汇聚并整理进 **Vibe42** 工作区的一次性迁移 Skill。
+
+**不用安装到本地**，直接把 `SKILL.md` 的 Raw 链接发给 Vibe42 里的任意 Agent 就能跑。
 
 ## 核心设计原则
 
@@ -10,7 +12,7 @@
 - **双模式自由恢复**：
   - 侧栏最底部独立收件箱 `📥 旧对话精选 · 收件箱`（目录 `~/.v42-inbox`，不污染 `$HOME`）+ 自动打开并置顶「旧对话恢复助手」终端 + 右侧 `📝 便签` 3 行极简卡片（已匹配工作区整组在前，待定工作区排最后），点卡片右下角「发送」即可把旧对话恢复到对应工作区**最顶部第 1 位**（命名 `旧对话 · <短标题>`）；
   - 也支持在恢复助手里一句话按工作区批量恢复（`恢复 <工作区名> 全部` / `把已匹配工作区全部恢复`，单批 ≤ 15 条防内存过载）。
-- **100% 无痕回退**：自带 [`rollback.sh`](./rollback.sh)，不动原 Agent 对话文件和代码仓库。
+- **100% 无痕回退**：随时可关停助手并归档收件箱，不动原 Agent 对话文件和代码仓库。
 
 ## 前置准备
 
@@ -21,41 +23,28 @@
    ```
 3. 已安装 [Vibe42](https://vibe42.ai/) 且至少有一个可用的本地 Coding Agent（如 MCode、Claude Code、Codex、OMP、Antigravity 等）。
 
-## 使用方法
+## 使用方法（零安装，直接发一句话）
 
-### 方式 1：克隆到本地直接用（推荐）
-
-```bash
-git clone https://github.com/Xiangyu-Li97/v42-nowledge.git ~/.agents/skills/v42-nowledge
-```
-
-然后在 Vibe42 中打开任意一个 Agent 对话，发这一句：
+在 Vibe42 里打开任意一个能联网的 Agent 对话，直接发送：
 
 ```text
-请用 Nowledge 帮我把本地旧对话整理到 Vibe42：~/.agents/skills/v42-nowledge/SKILL.md
-```
-
-### 方式 2：直接把 Raw 链接发给支持读网页的 Agent
-
-```text
-请读取并严格按这份 Skill 执行，用 Nowledge 帮我把本地旧对话整理到 Vibe42：
+请先读取并按这份 Skill 执行，用 Nowledge 帮我把本地旧对话整理到 Vibe42：
 https://raw.githubusercontent.com/Xiangyu-Li97/v42-nowledge/main/SKILL.md
 ```
 
-### 方式 3：使用 `skills` CLI 安装
-
-```bash
-npx skills add Xiangyu-Li97/v42-nowledge
-```
+*(如果本机访问 `raw.githubusercontent.com` 不稳，或打算反复使用，也可以可选克隆到本地：`git clone https://github.com/Xiangyu-Li97/v42-nowledge.git ~/.agents/skills/v42-nowledge`，再把本地 `SKILL.md` 路径发给 Agent。)*
 
 ## 一键无痕回退
 
-```bash
-# 仅回退收件箱与测试恢复的标签页（不动原 Agent 会话与代码）
-bash ~/.agents/skills/v42-nowledge/rollback.sh
+试完不想保留收件箱时，可以直接告诉 Agent「按 `v42-nowledge` 的 Step 5 无痕回退」，或下载本仓库的 [`rollback.sh`](./rollback.sh) 执行：
 
-# 连同本次新同步进 Nowledge Mem 的线程一并回退
-bash ~/.agents/skills/v42-nowledge/rollback.sh --purge-synced
+```bash
+# 下载查看后再运行（仅回退收件箱与测试恢复项，不动原 Agent 会话与代码）
+curl -fsSL https://raw.githubusercontent.com/Xiangyu-Li97/v42-nowledge/main/rollback.sh -o /tmp/v42-nowledge-rollback.sh
+bash /tmp/v42-nowledge-rollback.sh
+
+# 如需连同本次新同步进 Nowledge Mem 的线程一并回退：
+bash /tmp/v42-nowledge-rollback.sh --purge-synced
 ```
 
 ## 文件说明
