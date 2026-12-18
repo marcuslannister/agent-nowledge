@@ -1,6 +1,7 @@
 ---
 name: agent-nowledge
 description: Find old local coding-agent conversations (Claude Code, Codex, Cursor, Antigravity, Grok, OpenCode and others) that Nowledge Mem already holds, list them by project, and continue a chosen one in Claude Code. Read-only toward Nowledge Mem. Use when the user wants to review, triage or resume old agent conversations. No Vibe42 needed.
+disable-model-invocation: true
 ---
 
 # agent-nowledge
